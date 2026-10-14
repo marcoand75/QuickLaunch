@@ -367,7 +367,7 @@ Esempi:
             ResumeLayout(false);
         }
 
-        private async void CreateUI()
+        private void CreateUI()
         {
             _files = GetFilteredFiles();
             if (!_files.Any())
@@ -376,13 +376,12 @@ Esempi:
                 return;
             }
 
-            // Calcola hash cache una sola volta
+            // Calcola hash cache una volta
             _cacheFolderHash = IconCache.ComputeFolderHash(_folderPath, _files, _fileExtension);
 
             var flowPanel = CreateMainPanel();
             var buttonMap = new Dictionary<string, Button>();
 
-            // Crea tutti i bottoni con icona di default IMMEDIATAMENTE
             foreach (string file in _files)
             {
                 try
@@ -397,11 +396,18 @@ Esempi:
                 }
             }
 
-            Controls.Add(flowPanel);
-            AdjustFormSize(flowPanel);
+            // Usa il pannello temato con scroll verticale gestito da Windows
+            // ma con scrollbar personalizzata disegnata in OnPaint
+            var scrollPanel = new ThemedScrollablePanel(_config.PanelColor, _config.TextColor)
+            {
+                Dock = DockStyle.Fill
+            };
+            scrollPanel.Controls.Add(flowPanel);
+            Controls.Add(scrollPanel);
+            AdjustFormSize(scrollPanel, flowPanel);
 
-            // Carica icone in background e aggiornano i bottoni man mano
-            await LoadIconsAsync(buttonMap);
+            // Avvia caricamento icone in background (non bloccante)
+            _ = LoadIconsAsync(buttonMap);
         }
 
         private string[] GetFilteredFiles()
@@ -583,7 +589,7 @@ Esempi:
             Size = new Size(label.Width + Padding.Horizontal, label.Height + Padding.Vertical);
         }
 
-        private void AdjustFormSize(Control flowPanel)
+        private void AdjustFormSize(Control scrollPanel, Control flowPanel)
         {
             // Dimensione DPI scalata una sola volta
             float dpiScale = DeviceDpi / 96.0f;
@@ -826,9 +832,12 @@ Esempi:
             _panelColor = panelColor;
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint | ControlStyles.DoubleBuffer, true);
             UpdateStyles();
-            AutoScroll = false;
+            // AutoScroll=true: Windows gestisce lo scroll logico
+            // VScroll=true: mostra scrollbar verticale quando il contenuto supera l'altezza
+            // HScroll=false: nessuna barra orizzontale (rimossa anche tramite CreateParams)
+            AutoScroll = true;
             HScroll = false;
-            VScroll = false;
+            VScroll = true;
         }
 
         protected override CreateParams CreateParams
@@ -888,10 +897,12 @@ Esempi:
                 ? ControlPaint.Light(_panelColor, 0.12f)
                 : ControlPaint.Light(_panelColor, 0.06f);
 
+            // Track: copre tutta l'altezza disponibile
             Rectangle vTrackRect = new Rectangle(Width - vWidth, 0, vWidth, Height);
             using (var trackBrush = new SolidBrush(trackColor))
                 g.FillRectangle(trackBrush, vTrackRect);
 
+            // Thumb: dimensione proporzionale allo scroll
             float ratio = (float)(vTrackRect.Height - 2 * ScrollBtnSize) /
                           (VerticalScroll.Maximum - VerticalScroll.Minimum + VerticalScroll.LargeChange);
             int thumbHeight = Math.Max((int)(ratio * VerticalScroll.LargeChange), 20);
@@ -903,6 +914,7 @@ Esempi:
             using (var pen = new Pen(ControlPaint.Dark(_panelColor, 0.3f), 1))
                 g.DrawRectangle(pen, vThumbRect.X, vThumbRect.Y, vThumbRect.Width - 1, vThumbRect.Height - 1);
 
+            // Frecce di scroll
             if (VerticalScroll.Value > VerticalScroll.Minimum)
                 DrawScrollArrow(g, new Rectangle(Width - vWidth + margin, margin, vWidth - margin * 2, ScrollBtnSize), ScrollArrow.Up);
 
