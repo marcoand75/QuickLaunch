@@ -1,7 +1,13 @@
-﻿################################################################################
-# Il file gitignore è stato creato automaticamente da Microsoft(R) Visual Studio.
-################################################################################
+﻿# Visual Studio
+.vs/
+*.user
 
-/quicklaunch/bin
-/.vs
-/quicklaunch/obj
+# .NET / build
+[Oo]bj/
+[Bb]in/
+*.binlog
+TestResults/
+
+# Local site drafts (artefatti locali, vedi SITE_STANDARD.md §2)
+_drafts/
+tmp/
