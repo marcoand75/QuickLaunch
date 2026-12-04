@@ -25,8 +25,8 @@ namespace IconPopupApp
 
             try
             {
-                var arguments = ParseArguments(args);
-                if (arguments == null) return;
+            var arguments = ParseArguments(args);
+            if (arguments == null) return;
 
                 var config = LoadConfiguration(arguments.ConfigFileName);
                 Application.Run(new IconPopup(arguments.FolderPath, config, arguments.FileExtension));
@@ -38,7 +38,7 @@ namespace IconPopupApp
             }
         }
 
-        private static CommandLineArguments ParseArguments(string[] args)
+        private static CommandLineArguments? ParseArguments(string[] args)
         {
             if (args.Length == 0)
             {
@@ -83,10 +83,10 @@ namespace IconPopupApp
 
         private static void ShowHelp()
         {
-            const string helpText = @"IconPopup - Visualizzatore file con icone
+            const string helpText = @"QuickLaunch — popup di avvio rapido con le icone dei file di una cartella
 
 Utilizzo:
-  IconPopup.exe -folder <percorso> [-config <file>] [-ext <estensione>]
+  QuickLaunch.exe -folder <percorso> [-config <file>] [-ext <estensione>]
 
 Parametri:
   -folder   Cartella contenente i file (obbligatorio)
@@ -94,8 +94,8 @@ Parametri:
   -ext      Filtra per estensione file (opzionale)
 
 Esempi:
-  IconPopup.exe -folder ""C:\MyFolder""
-  IconPopup.exe -folder ""C:\MyFolder"" -config settings.json -ext .exe";
+  QuickLaunch.exe -folder ""C:\MyFolder""
+  QuickLaunch.exe -folder ""C:\MyFolder"" -config tema1.json -ext .exe";
 
             MessageBox.Show(helpText, "Aiuto", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
@@ -213,7 +213,6 @@ Esempi:
     public static class IconCache
     {
         private static readonly ConcurrentDictionary<string, Bitmap> _memoryCache = new();
-        private static readonly ConcurrentDictionary<string, CacheEntry> _metadata = new();
         private static readonly object _lock = new();
         private static readonly string _cacheDir;
 
@@ -227,8 +226,6 @@ Esempi:
             if (!Directory.Exists(_cacheDir))
                 Directory.CreateDirectory(_cacheDir);
         }
-
-        private record CacheEntry(string Hash, long LastWriteTime);
 
         /// <summary>
         /// Genera un hash univoco basato sul percorso cartella e metadati dei file.
@@ -287,6 +284,15 @@ Esempi:
         }
 
         /// <summary>
+        /// Memorizza un'icona solo nella cache in memoria
+        /// (usata quando l'icona proviene dalla cache su disco).
+        /// </summary>
+        internal static void Remember(string key, Bitmap icon)
+        {
+            _memoryCache[key] = icon;
+        }
+
+        /// <summary>
         /// Salva un'icona nella cache in memoria e su disco.
         /// </summary>
         internal static void Store(string key, Bitmap icon)
@@ -297,19 +303,8 @@ Esempi:
             {
                 string cachePath = Path.Combine(_cacheDir, $"{key}.png");
                 icon.Save(cachePath, System.Drawing.Imaging.ImageFormat.Png);
-                _metadata.TryAdd(key, new CacheEntry("", 0));
             }
             catch { }
-        }
-
-        /// <summary>
-        /// Invalida la cache se i metadati della cartella sono cambiati.
-        /// </summary>
-        internal static bool TryGetCachedHash(string folderPath, string[] files, string extension, out string cachedHash)
-        {
-            string newHash = ComputeFolderHash(folderPath, files, extension);
-            cachedHash = newHash;
-            return false;
         }
     }
 
@@ -324,11 +319,11 @@ Esempi:
         private readonly string _fileExtension;
         private readonly List<IDisposable> _disposables = new();
         private CancellationTokenSource? _animationCancellation;
+        private CancellationTokenSource? _iconLoadCancellation;
 
         private string[] _files = Array.Empty<string>();
         private string _cacheFolderHash = string.Empty;
 
-        private const int SHADOW_SIZE = 5;
         private const int MAX_FILENAME_LENGTH = 25;
 
         public IconPopup(string folderPath, IconPopupConfig config, string fileExtension)
@@ -407,7 +402,8 @@ Esempi:
             AdjustFormSize(scrollPanel, flowPanel);
 
             // Avvia caricamento icone in background (non bloccante)
-            _ = LoadIconsAsync(buttonMap);
+            _iconLoadCancellation = new CancellationTokenSource();
+            _ = LoadIconsAsync(buttonMap, _iconLoadCancellation.Token);
         }
 
         private string[] GetFilteredFiles()
@@ -455,8 +451,7 @@ Esempi:
             using (var g = Graphics.FromImage(defaultIcon))
             {
                 g.Clear(_config.PanelColor);
-                using var defIcon = SystemIcons.Application;
-                g.DrawIcon(defIcon, new Rectangle(0, 0, _config.IconSize, _config.IconSize));
+                g.DrawIcon(SystemIcons.Application, new Rectangle(0, 0, _config.IconSize, _config.IconSize));
             }
 
             var button = new Button
@@ -492,7 +487,7 @@ Esempi:
         /// Carica le icone reali in background e aggiorna i bottoni man mano che vengono trovate.
         /// Usa la cache in memoria e su disco per evitare ricerche duplicate.
         /// </summary>
-        private async Task LoadIconsAsync(Dictionary<string, Button> buttonMap)
+        private async Task LoadIconsAsync(Dictionary<string, Button> buttonMap, CancellationToken cancellationToken)
         {
             // Batch size: carica fino a 10 icone alla volta per non bloccare il UI thread troppo a lungo
             const int batchSize = 10;
@@ -500,14 +495,16 @@ Esempi:
             for (int i = 0; i < _files.Length; i += batchSize)
             {
                 // Piccola pausa per permettere al UI di reagire
-                await Task.Delay(1);
+                await Task.Delay(1, cancellationToken);
+
+                if (cancellationToken.IsCancellationRequested) break;
 
                 var batch = _files.Skip(i).Take(batchSize).ToList();
                 await Task.Run(() =>
                 {
                     foreach (string file in batch)
                     {
-                        if (!IsHandleCreated) return;
+                        if (!IsHandleCreated || cancellationToken.IsCancellationRequested) return;
 
                         string cacheKey = $"{_cacheFolderHash}_{Path.GetFileNameWithoutExtension(file)}";
 
@@ -519,11 +516,20 @@ Esempi:
                             continue;
                         }
 
-                        // 2. Estrai icona (usando cache di sistema Windows già efficiente)
+                        // 2. Controlla cache su disco (persistenza tra sessioni)
+                        Bitmap? disk = IconCache.GetFromDisk(cacheKey);
+                        if (disk != null)
+                        {
+                            IconCache.Remember(cacheKey, disk);
+                            UpdateButtonIcon(buttonMap, file, disk);
+                            continue;
+                        }
+
+                        // 3. Estrai icona (usando cache di sistema Windows già efficiente)
                         Bitmap? icon = ExtractFileIcon(file);
                         if (icon == null) continue;
 
-                        // 3. Salva in cache
+                        // 4. Salva in cache (memoria + disco)
                         IconCache.Store(cacheKey, icon);
                         UpdateButtonIcon(buttonMap, file, icon);
                     }
@@ -560,9 +566,9 @@ Esempi:
                 Debug.WriteLine($"Errore estrazione icona per {filePath}: {ex.Message}");
             }
 
-            // Icona di fallback
-            using var defaultIcon = SystemIcons.Application;
-            return new Bitmap(defaultIcon.ToBitmap(), new Size(_config.IconSize, _config.IconSize));
+            // Icona di fallback: SystemIcons.Application è una risorsa condivisa del sistema
+            // (ToBitmap crea una copia nuova; l'icona condivisa non va disposalizzata).
+            return new Bitmap(SystemIcons.Application.ToBitmap(), new Size(_config.IconSize, _config.IconSize));
         }
 
         private string TruncateFileName(string fileName)
@@ -684,7 +690,7 @@ Esempi:
             return extension.StartsWith(".") ? extension : "." + extension;
         }
 
-        private async void OnFormLoad(object sender, EventArgs e)
+        private async void OnFormLoad(object? sender, EventArgs e)
         {
             if (_config.EnableAnimations)
             {
@@ -708,7 +714,7 @@ Esempi:
             catch (OperationCanceledException) { }
         }
 
-        private void OnFileButtonClick(object sender, EventArgs e)
+        private void OnFileButtonClick(object? sender, EventArgs e)
         {
             if (sender is Button button && button.Tag is string filePath)
             {
@@ -731,13 +737,13 @@ Esempi:
             }
         }
 
-        private void OnKeyDown(object sender, KeyEventArgs e)
+        private void OnKeyDown(object? sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Escape)
                 Close();
         }
 
-        private void OnFormDeactivate(object sender, EventArgs e)
+        private void OnFormDeactivate(object? sender, EventArgs e)
         {
             if (IsHandleCreated)
                 BeginInvoke(new Action(Close));
@@ -749,6 +755,8 @@ Esempi:
         {
             _animationCancellation?.Cancel();
             _animationCancellation?.Dispose();
+            _iconLoadCancellation?.Cancel();
+            _iconLoadCancellation?.Dispose();
 
             foreach (var disposable in _disposables)
                 disposable?.Dispose();
