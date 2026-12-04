@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n-title="home.title">QuickLaunch: il popup di avvio rapido con le icone dei file</title>
+<meta name="description" data-i18n-description="home.meta" content="QuickLaunch: app Windows (.NET 10, WinForms) che mostra un popup con le icone dei file di una cartella sopra la taskbar, centrato sul mouse; filtro per estensione e aspetto personalizzabile via JSON.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://marcoand75.github.io/QuickLaunch/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QuickLaunch">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="QuickLaunch: il popup di avvio rapido con le icone dei file">
+<meta property="og:description" content="QuickLaunch: app Windows (.NET 10, WinForms) che mostra un popup con le icone dei file di una cartella sopra la taskbar, centrato sul mouse; filtro per estensione e aspetto personalizzabile via JSON.">
+<meta property="og:url" content="https://marcoand75.github.io/QuickLaunch/">
+<meta property="og:image" content="https://marcoand75.github.io/QuickLaunch/assets/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="QuickLaunch: popup di avvio rapido con le icone dei file">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QuickLaunch: il popup di avvio rapido con le icone dei file">
+<meta name="twitter:description" content="QuickLaunch: app Windows (.NET 10, WinForms) che mostra un popup con le icone dei file di una cartella sopra la taskbar, centrato sul mouse; filtro per estensione e aspetto personalizzabile via JSON.">
+<meta name="twitter:image" content="https://marcoand75.github.io/QuickLaunch/assets/og-cover.png">
+<meta name="twitter:image:alt" content="QuickLaunch: popup di avvio rapido con le icone dei file">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "QuickLaunch",
+  "description": "QuickLaunch: app Windows (.NET 10, WinForms) che mostra un popup con le icone dei file di una cartella sopra la taskbar, centrato sul mouse; filtro per estensione e aspetto personalizzabile via JSON.",
+  "url": "https://marcoand75.github.io/QuickLaunch/",
+  "codeRepository": "https://github.com/marcoand75/QuickLaunch",
+  "programmingLanguage": "C#",
+  "license": "https://github.com/marcoand75/QuickLaunch/blob/main/LICENSE.md",
+  "author": {
+    "@type": "Person",
+    "name": "marcoand75",
+    "url": "https://github.com/marcoand75"
+  },
+  "inLanguage": "it",
+  "isAccessibleForFree": true
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content" data-i18n="nav.skip">Vai al contenuto</a>
+<header class="top" id="site-header">
+  <nav class="nav wrap" aria-label="Navigazione principale" data-i18n-attr="aria-label:nav.label">
+    <a href="index.html" class="brand" aria-label="QuickLaunch — home">
+      <span class="brand-mark" aria-hidden="true"><span class="dot"></span></span>
+      <span class="brand-name">Quick<span class="accent">Launch</span></span>
+    </a>
+    <button id="menuToggle" class="menu-toggle" type="button" aria-controls="navLinks" aria-expanded="false" aria-label="Apri il menu" title="Apri il menu" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <span class="menu-label">Menu</span>
+    </button>
+    <div id="navLinks" class="nav-links">
+      <a href="https://marcoand75.github.io/" class="nav-link" data-i18n="nav.main" target="_blank" rel="noopener noreferrer">Sito generale</a>
+      <a href="index.html" class="nav-link active" aria-current="page" data-i18n="nav.home">Home</a>
+      <a href="https://github.com/marcoand75/QuickLaunch" class="nav-link" data-i18n="nav.repo" target="_blank" rel="noopener noreferrer">Repository</a>
+    </div>
+    <div class="nav-actions">
+      <button id="langBtn" class="ctrl-btn lang-btn" type="button" aria-label="Passa all'inglese" title="Passa all'inglese" hidden>
+        <span data-lang-code="it" lang="it">IT</span><span class="lang-divider">/</span><span data-lang-code="en" lang="en">EN</span>
+      </button>
+      <button id="themeBtn" class="ctrl-btn theme-btn" type="button" aria-label="Attiva il tema chiaro" title="Attiva il tema chiaro" aria-pressed="false" hidden>
+        <span class="theme-icon" aria-hidden="true"></span><span class="theme-text">Scuro</span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main id="main-content">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero wrap reveal">
+    <div>
+      <h1>Quick<span class="accent">Launch</span></h1>
+      <p class="lead">
+        <span class="it">Popup di avvio rapido per Windows: mostra le icone dei file di una cartella sopra la taskbar, centrato sul mouse. Un clic apre il file. Aspetto, colori e animazioni sono personalizzabili con un file <b>JSON</b>.</span>
+        <span class="en">A quick-launch popup for Windows: it shows a folder's file icons above the taskbar, centered on the mouse. One click opens the file. Look, colors and animations are customizable with a <b>JSON</b> file.</span>
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/marcoand75/QuickLaunch" target="_blank" rel="noopener noreferrer"><span data-i18n="home.cta.repo">Apri il repository</span></a>
+        <a class="btn" href="#config"><span data-i18n="home.cta.config">Configurazione</span></a>
+        <a class="btn ghost" href="#license"><span data-i18n="home.cta.license">Licenza</span></a>
+      </div>
+      <div class="badges">
+        <span class="badge"><b data-i18n="home.badge.platform">Piattaforma</b> Windows 10/11</span>
+        <span class="badge"><b data-i18n="home.badge.runtime">Runtime</b> .NET 10 · WinForms</span>
+        <span class="badge"><b data-i18n="home.badge.lic">Licenza</b> PolyForm Noncommercial</span>
+        <span class="badge"><b data-i18n="home.badge.cache">Cache icone</b> memoria + disco</span>
+      </div>
+    </div>
+    <div class="hero-face-wrap reveal" style="transition-delay:.15s">
+      <div class="hero-face-frame">
+        <svg viewBox="0 0 340 240" role="img" aria-label="Anteprima del popup QuickLaunch: finestra con file icon e frecce di scorrimento" width="340" height="240" style="display:block;width:100%;height:auto;border-radius:16px;background:transparent">
+          <rect x="40" y="24" width="260" height="192" rx="25" fill="#303030" stroke="#FFFFFF" stroke-width="2"/>
+          <rect x="40" y="24" width="260" height="48" rx="25" fill="#3a3a3a"/>
+          <g>
+            <rect x="64" y="92" width="212" height="40" rx="8" fill="#3d3d3d"/>
+            <rect x="74" y="100" width="24" height="24" rx="5" fill="#37d4a0"/>
+            <text x="108" y="117" font-family="Segoe UI, sans-serif" font-size="14" fill="#FFFFFF">Foto vacanze</text>
+          </g>
+          <g>
+            <rect x="64" y="140" width="212" height="40" rx="8" fill="#3d3d3d"/>
+            <rect x="74" y="148" width="24" height="24" rx="5" fill="#ffa940"/>
+            <text x="108" y="165" font-family="Segoe UI, sans-serif" font-size="14" fill="#FFFFFF">Presentazione</text>
+          </g>
+          <g>
+            <rect x="64" y="188" width="212" height="40" rx="8" fill="#3d3d3d"/>
+            <rect x="74" y="196" width="24" height="24" rx="5" fill="#37d4a0"/>
+            <text x="108" y="213" font-family="Segoe UI, sans-serif" font-size="14" fill="#FFFFFF">Note progetto</text>
+          </g>
+          <rect x="288" y="60" width="4" height="150" rx="2" fill="#4a4a4a"/>
+          <rect x="288" y="70" width="4" height="52" rx="2" fill="#6a6a6a"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STATS ===== -->
+  <section id="stats" class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <h2><span class="it">Numeri del progetto</span><span class="en">Project numbers</span></h2>
+      </div>
+      <p class="section-lead"><span class="it">Statistiche del repository, rigenerate con un comando. I contatori partono quando l'area entra nel viewport.</span><span class="en">Repository statistics, regenerated with one command. Counters start when the section enters the viewport.</span></p>
+    </div>
+    <div class="stats-row reveal" style="transition-delay:.1s">
+      <div class="stat"><b data-stat="commits" data-count="16">16</b><span><span class="it">commit</span><span class="en">commits</span></span></div>
+      <div class="stat"><b data-stat="files" data-count="25">25</b><span><span class="it">file tracciati</span><span class="en">tracked files</span></span></div>
+      <div class="stat"><b data-stat="loc" data-count="840">840</b><span><span class="it">righe di codice C#</span><span class="en">lines of C# code</span></span></div>
+      <div class="stat"><b>15</b><span><span class="it">parametri di configurazione</span><span class="en">configuration parameters</span></span></div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <section id="features" class="wrap">
+    <div class="section-head reveal">
+      <div><h2><span class="it">Funzionalità principali</span><span class="en">Key capabilities</span></h2></div>
+      <p class="section-lead"><span class="it">Un popup, un clic, zero setup: il flusso pensato per lavorare con una cartella di collegamenti o documenti.</span><span class="en">One popup, one click, zero setup: the workflow designed for a folder of shortcuts or documents.</span></p>
+    </div>
+    <div class="grid g2 reveal-stagger" style="transition-delay:.05s">
+      <article class="card">
+        <h3><span class="it">Apertura rapida</span><span class="en">Quick opening</span></h3>
+        <p><span class="it">Il popup appare sopra la taskbar, centrato rispetto al mouse. Ogni file è un bottone con la sua icona di sistema: un clic lo apre con l'app associata. <b>Esc</b> o la perdita di focus chiudono il popup.</span><span class="en">The popup appears above the taskbar, centered on the mouse. Every file is a button with its system icon: one click opens it with the associated app. <b>Esc</b> or losing focus closes the popup.</span></p>
+        <div class="chips"><span class="chip">TopMost</span><span class="chip">Senza taskbar</span><span class="chip">Shell execute</span></div>
+      </article>
+      <article class="card">
+        <h3><span class="it">Filtro per estensione</span><span class="en">Extension filter</span></h3>
+        <p><span class="it">Il parametro <code>-ext</code> mostra solo i file con quell'estensione (.lnk, .exe, .ps1…). L'ordine è alfabetico; i nomi lunghi sono troncati con ellissi a 25 caratteri.</span><span class="en">The <code>-ext</code> parameter shows only files with that extension (.lnk, .exe, .ps1…). The order is alphabetical; long names are truncated with an ellipsis at 25 characters.</span></p>
+        <div class="chips"><span class="chip">-ext .lnk</span><span class="chip">Alfabetico</span></div>
+      </article>
+      <article class="card">
+        <h3><span class="it">Temi via JSON</span><span class="en">JSON theming</span></h3>
+        <p><span class="it">Quindici parametri JSON controllano colori, angoli, bordi, dimensioni e animazioni: sfondo, pannello, testo, raggio degli angoli, effetto vetro, velocità del fade-in. Il file esempio <code>tema1.json</code> è incluso nel repository.</span><span class="en">Fifteen JSON parameters control colors, corners, borders, sizes and animations: background, panel, text, corner radius, glass effect, fade-in speed. The sample file <code>tema1.json</code> ships in the repository.</span></p>
+        <div class="chips"><span class="chip">15 parametri</span><span class="chip">tema1.json</span></div>
+      </article>
+      <article class="card">
+        <h3><span class="it">Cache delle icone</span><span class="en">Icon cache</span></h3>
+        <p><span class="it">Le icone si caricano in background a lotti di dieci senza bloccare l'interfaccia e restano in memoria e su disco (<code>%LocalAppData%\QuickLaunch\IconCache</code>). La chiave è l'hash SHA-256 della cartella: quando i file cambiano, la cache si invalida da sola.</span><span class="en">Icons load in the background in batches of ten without blocking the interface, and persist in memory and on disk (<code>%LocalAppData%\QuickLaunch\IconCache</code>). The key is the SHA-256 hash of the folder: when files change, the cache invalidates itself.</span></p>
+        <div class="chips"><span class="chip">SHA-256</span><span class="chip">Task.Run</span><span class="chip">CancellationToken</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== CLI ===== -->
+  <section id="cli" class="wrap">
+    <div class="section-head reveal">
+      <div><h2><span class="it">Utilizzo da riga di comando</span><span class="en">Command-line usage</span></h2></div>
+      <p class="section-lead"><span class="it">Tre parametri, un'esecuzione, una finestra. Da legare a una scorciatoia o a un launcher.</span><span class="en">Three parameters, one run, one window. Bind it to a shortcut or a launcher.</span></p>
+    </div>
+    <div class="panel reveal">
+      <div class="panel-h"><h3><span class="it">Sintassi</span><span class="en">Syntax</span></h3></div>
+      <div class="panel-b">
+        <pre class="ex"><span class="it">QuickLaunch.exe -folder &lt;percorso_cartella&gt; [-config &lt;file_json&gt;] [-ext &lt;estensione&gt;]</span><span class="en">QuickLaunch.exe -folder &lt;folder_path&gt; [-config &lt;json_file&gt;] [-ext &lt;extension&gt;]</span></pre>
+        <div class="table-wrap" style="margin-top:14px">
+          <table>
+            <thead><tr><th><span class="it">Parametro</span><span class="en">Parameter</span></th><th><span class="it">Descrizione</span><span class="en">Description</span></th></tr></thead>
+            <tbody>
+              <tr><td><code>-folder</code></td><td><span class="it">Cartella contenente i file (obbligatorio)</span><span class="en">Folder containing the files (required)</span></td></tr>
+              <tr><td><code>-config</code></td><td><span class="it">File di configurazione JSON (opzionale, accanto all'eseguibile)</span><span class="en">JSON configuration file (optional, next to the executable)</span></td></tr>
+              <tr><td><code>-ext</code></td><td><span class="it">Filtra i file per estensione (opzionale, es. <code>.exe</code>)</span><span class="en">Filter files by extension (optional, e.g. <code>.exe</code>)</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <pre class="code" style="margin-top:14px"><span class="it"># Esecuzione tipica: le cartelle di collegamento del desktop</span><span class="en"># Typical run: the desktop shortcuts folder</span>
+QuickLaunch.exe -folder "C:\Users\marco\Desktop\ANDROID" -config tema1.json -ext .lnk</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONFIG ===== -->
+  <section id="config" class="wrap">
+    <div class="section-head reveal">
+      <div><h2><span class="it">Configurazione JSON</span><span class="en">JSON configuration</span></h2></div>
+      <p class="section-lead"><span class="it">I valori assenti usano i default; un file non valido mostra un avviso e applica la configurazione predefinita.</span><span class="en">Missing values fall back to the defaults; an invalid file shows a warning and the default configuration is applied.</span></p>
+    </div>
+    <div class="grid g2 reveal-stagger" style="transition-delay:.05s">
+      <div class="panel">
+        <div class="panel-h"><h3><span class="it">Esempio tema scuro (tema1.json)</span><span class="en">Dark theme example (tema1.json)</span></h3></div>
+        <div class="panel-b">
+<pre class="code">{
+  "TextColorHex": "#FFFFFF",
+  "PanelColorHex": "#303030",
+  "CornerRadius": 25,
+  "AnimationSpeed": 0,
+  "EnableGlassEffect": true,
+  "GlassBlurAmount": 10,
+  "BorderThickness": 2,
+  "BorderColorHex": "#FFFFFF"
+}</pre>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-h"><h3><span class="it">Parametri</span><span class="en">Parameters</span></h3></div>
+        <div class="panel-b">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th><span class="it">Parametro</span><span class="en">Parameter</span></th><th><span class="it">Default</span><span class="en">Default</span></th><th><span class="it">Descrizione</span><span class="en">Description</span></th></tr></thead>
+              <tbody>
+                <tr><td><code>TextColorHex</code></td><td><code>#000000</code></td><td><span class="it">Colore del testo dei nomi file</span><span class="en">File-name text color</span></td></tr>
+                <tr><td><code>PanelColorHex</code></td><td><code>#FFFFFF</code></td><td><span class="it">Sfondo del pannello</span><span class="en">Panel background</span></td></tr>
+                <tr><td><code>BackgroundColorHex</code></td><td><code>#F0F0F0</code></td><td><span class="it">Sfondo della finestra</span><span class="en">Window background</span></td></tr>
+                <tr><td><code>CornerRadius</code></td><td><code>15</code></td><td><span class="it">Raggio degli angoli (px)</span><span class="en">Corner radius (px)</span></td></tr>
+                <tr><td><code>AnimationSpeed</code></td><td><code>15</code></td><td><span class="it">Velocità del fade-in (ms/passo)</span><span class="en">Fade-in speed (ms/step)</span></td></tr>
+                <tr><td><code>EnableAnimations</code></td><td><code>true</code></td><td><span class="it">Abilita l'animazione</span><span class="en">Enables the animation</span></td></tr>
+                <tr><td><code>EnableGlassEffect</code></td><td><code>true</code></td><td><span class="it">Effetto vetro (Win 10/11)</span><span class="en">Glass effect (Win 10/11)</span></td></tr>
+                <tr><td><code>GlassBlurAmount</code></td><td><code>10</code></td><td><span class="it">Intensità del blur</span><span class="en">Blur intensity</span></td></tr>
+                <tr><td><code>BorderThickness</code></td><td><code>1</code></td><td><span class="it">Spessore del bordo (px)</span><span class="en">Border thickness (px)</span></td></tr>
+                <tr><td><code>BorderColorHex</code></td><td><code>#404040</code></td><td><span class="it">Colore del bordo</span><span class="en">Border color</span></td></tr>
+                <tr><td><code>MaxHeight</code></td><td><code>600</code></td><td><span class="it">Altezza massima (px)</span><span class="en">Maximum height (px)</span></td></tr>
+                <tr><td><code>IconSize</code></td><td><code>32</code></td><td><span class="it">Dimensione icone (px)</span><span class="en">Icon size (px)</span></td></tr>
+                <tr><td><code>ButtonWidth</code></td><td><code>180</code></td><td><span class="it">Larghezza bottoni (px)</span><span class="en">Button width (px)</span></td></tr>
+                <tr><td><code>ButtonHeight</code></td><td><code>42</code></td><td><span class="it">Altezza bottoni (px)</span><span class="en">Button height (px)</span></td></tr>
+                <tr><td><code>ShowFileExtensions</code></td><td><code>false</code></td><td><span class="it">Mostra l'estensione nel nome</span><span class="en">Shows the extension in the name</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CACHE ===== -->
+  <section id="cache" class="wrap">
+    <div class="section-head reveal">
+      <div><h2><span class="it">Cache delle icone</span><span class="en">Icon cache</span></h2></div>
+      <p class="section-lead"><span class="it">Tre livelli: istantaneo, persistente e auto-invalidante.</span><span class="en">Three levels: instant, persistent, and self-invalidating.</span></p>
+    </div>
+    <div class="process reveal">
+      <div class="process-step">
+        <div><h3><span class="it">Memoria</span><span class="en">Memory</span></h3><p><span class="it"><code>ConcurrentDictionary&lt;string, Bitmap&gt;</code>: nell'app, ogni icona già vista non viene mai ricercata.</span><span class="en"><code>ConcurrentDictionary&lt;string, Bitmap&gt;</code>: within the app, every icon seen is never looked up again.</span></p></div>
+      </div>
+      <div class="process-step">
+        <div><h3><span class="it">Disco</span><span class="en">Disk</span></h3><p><span class="it">PNG in <code>%LocalAppData%\QuickLaunch\IconCache\</code>: alla riapertura la prima ricerca salta l'estrazione icone e legge il file.</span><span class="en">PNG files in <code>%LocalAppData%\QuickLaunch\IconCache\</code>: on the next launch the first lookups skip icon extraction and read the files.</span></p></div>
+      </div>
+      <div class="process-step">
+        <div><h3><span class="it">Invalidazione</span><span class="en">Invalidation</span></h3><p><span class="it">La chiave è l'hash SHA-256 di percorso, estensione, dimensioni e date di modifica: aggiunge o modifica un file e la cache vecchia non viene più usata.</span><span class="en">The key is the SHA-256 hash of path, extension, sizes, and modification dates: add or change a file and the old cache is never used again.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TECH ===== -->
+  <section id="tech" class="wrap">
+    <div class="section-head reveal">
+      <div><h2><span class="it">Tecnologie</span><span class="en">Technologies</span></h2></div>
+      <p class="section-lead"><span class="it">WinForms disegnato a mano: niente template, ogni pixel è codice.</span><span class="en">Hand-drawn WinForms: no templates, every pixel is code.</span></p>
+    </div>
+    <div class="grid g2 reveal-stagger" style="transition-delay:.05s">
+      <article class="card">
+        <h3><span class="it">Rendering GDI+</span><span class="en">GDI+ rendering</span></h3>
+        <p><span class="it">Angoli arrotondati, bordo, ombra e gradiente vengono disegnati su richiesta in <code>OnPaint</code> con <code>GraphicsPath</code>; la scrollbar verticale è un componente (<code>ThemedScrollablePanel</code>) con barra orizzontale rimossa a livello Win32.</span><span class="en">Rounded corners, border, shadow, and gradient are drawn on demand in <code>OnPaint</code> with <code>GraphicsPath</code>; the vertical scrollbar is a custom component (<code>ThemedScrollablePanel</code>) with the horizontal bar removed at the Win32 level.</span></p>
+      </article>
+      <article class="card">
+        <h3><span class="it">Effetto vetro</span><span class="en">Glass effect</span></h3>
+        <p><span class="it">La finestra usa <code>WS_EX_LAYERED</code> nei <code>CreateParams</code> per lo sfondo semitrasparente (Windows 10/11); la scala DPI è <code>PerMonitorV2</code>, quindi il popup resta nitido su ogni monitor.</span><span class="en">The window sets <code>WS_EX_LAYERED</code> in <code>CreateParams</code> for the semi-transparent background (Windows 10/11); the DPI mode is <code>PerMonitorV2</code>, so the popup stays crisp on every monitor.</span></p>
+      </article>
+      <article class="card">
+        <h3><span class="it">I/O asincrono</span><span class="en">Asynchronous I/O</span></h3>
+        <p><span class="it">L'estrazione delle icone avviene in <code>Task.Run</code> a lotti di dieci, con <code>CancellationToken</code>: il popup si apre subito con l'icona placeholder e le icone vere arrivano senza bloccare l'interfaccia.</span><span class="en">Icon extraction runs in <code>Task.Run</code> in batches of ten, with a <code>CancellationToken</code>: the popup opens immediately with placeholder icons and the real ones arrive without blocking the interface.</span></p>
+      </article>
+      <article class="card">
+        <h3><span class="it">Gestione delle risorse GDI</span><span class="en">GDI resource management</span></h3>
+        <p><span class="it">Ogni <code>Bitmap</code> creato ha un proprietario che lo disposalizza alla chiusura della finestra; <code>SystemIcons.Application</code> (risorsa condivisa del sistema) non viene mai disposalizzata, per evitare leak di risorse GDI+.</span><span class="en">Every created <code>Bitmap</code> has an owner that disposes it on window close; <code>SystemIcons.Application</code> (a shared system resource) is never disposed, avoiding GDI+ resource leaks.</span></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== LICENSE ===== -->
+  <section id="license" class="wrap">
+    <div class="section-head reveal">
+      <div><h2><span class="it">Licenza</span><span class="en">License</span></h2></div>
+      <p class="section-lead"><span class="it">Libero, con un limite: l'uso non commerciale.</span><span class="en">Free, with one limit: non-commercial use.</span></p>
+    </div>
+    <div class="panel reveal">
+      <div class="panel-h"><h3><span class="it">PolyForm Noncommercial 1.0.0</span><span class="en">PolyForm Noncommercial 1.0.0</span></h3></div>
+      <div class="panel-b">
+        <div class="note ok">
+          <span class="it">Uso personale, hobby, ricerca, istruzione e organizzazioni non profit sono <b>permessi senza costi</b>. L'uso <b>commerciale</b> (vendita, prodotti o servizi a pagamento) è escluso.</span>
+          <span class="en">Personal, hobby, research, educational, and nonprofit use is <b>allowed at no cost</b>. <b>Commercial</b> use (sale, paid products or services) is excluded.</span>
+        </div>
+        <div class="cta" style="margin-top:14px">
+          <a class="btn sm" href="https://github.com/marcoand75/QuickLaunch/blob/main/LICENSE.md" target="_blank" rel="noopener noreferrer"><span class="it">Testo completo (LICENSE.md)</span><span class="en">Full text (LICENSE.md)</span></a>
+          <a class="btn ghost sm" href="https://www.polyformproject.org/licenses/noncommercial/1.0.0/" target="_blank" rel="noopener noreferrer"><span class="it">polyformproject.org</span><span class="en">polyformproject.org</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="row wrap">
+    <span>QuickLaunch — <span data-i18n="footer.site">Sito di progetto</span>.</span>
+    <span><span class="pill">.NET 10</span> <span class="pill">WinForms</span> <span class="pill">PolyForm Noncommercial</span> <span class="pill">cache icone</span></span>
+  </div>
+  <div class="row wrap footer-meta">
+    <span>
+      <a href="https://github.com/marcoand75/QuickLaunch" target="_blank" rel="noopener noreferrer" data-i18n="footer.repository">Repository</a> ·
+      <a href="https://github.com/marcoand75/QuickLaunch/blob/main/LICENSE.md" target="_blank" rel="noopener noreferrer">LICENSE.md</a> ·
+      <a href="https://github.com/marcoand75/QuickLaunch/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer.support">Supporto</a>
+    </span>
+    <span><span data-i18n="footer.updated">Aggiornato il</span> <time datetime="2026-12-04">4 dicembre 2026</time></span>
+    <a href="https://marcoand75.github.io/" target="_blank" rel="noopener noreferrer" data-i18n="footer.backMain">← Torna al sito generale</a>
+    <span class="small" data-i18n="footer.privacy">Nessun cookie né tracker: tema e lingua sono salvati solo in questo browser.</span>
+  </div>
+</footer>
+
+<script src="assets/i18n.js" type="module"></script>
+<script src="assets/site.js" type="module"></script>
+</body>
+</html>

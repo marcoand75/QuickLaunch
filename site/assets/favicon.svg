@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="QuickLaunch">
+  <rect width="64" height="64" rx="14" fill="#0b0f18"/>
+  <rect x="10" y="10" width="44" height="44" rx="10" fill="none" stroke="#17203a" stroke-width="1.5"/>
+  <!-- popup window -->
+  <rect x="15" y="17" width="34" height="26" rx="4" fill="#15121f" stroke="#ffa940" stroke-width="2"/>
+  <!-- file icon row -->
+  <g fill="#37d4a0">
+    <rect x="20" y="22" width="7" height="9" rx="1.5"/>
+    <rect x="29" y="22" width="7" height="9" rx="1.5"/>
+    <rect x="38" y="22" width="7" height="9" rx="1.5"/>
+  </g>
+  <!-- launcher line under the popup -->
+  <path d="M24 48q8 5 16 0" fill="none" stroke="#ffa940" stroke-width="3" stroke-linecap="round"/>
+</svg>

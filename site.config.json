@@ -1,0 +1,22 @@
+{
+  "standardVersion": "1.1",
+  "projectName": "QuickLaunch",
+  "siteDir": "site",
+  "baseUrl": "https://marcoand75.github.io/QuickLaunch/",
+  "languages": ["it", "en"],
+  "defaultLanguage": "it",
+  "mainSite": "https://marcoand75.github.io/",
+  "license": "PolyForm Noncommercial 1.0.0",
+  "licenseUrl": "https://github.com/marcoand75/QuickLaunch/blob/main/LICENSE.md",
+  "repository": "https://github.com/marcoand75/QuickLaunch",
+  "standard": "SITE_STANDARD.md",
+  "countersCommand": "pwsh tools/site_update.ps1",
+  "checkCommand": "python tools/check_site.py",
+  "deployment": {
+    "method": "github-actions",
+    "workflow": ".github/workflows/pages.yml",
+    "published": true,
+    "publishedAt": "2026-12-04",
+    "note": "Public repository: GitHub Pages is available on the Free plan. The deploy job is gated by the repository variable SITE_PUBLISH=\"true\" and publishes the site folder on every push to main."
+  }
+}

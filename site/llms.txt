@@ -1,0 +1,17 @@
+# QuickLaunch
+
+> QuickLaunch is a Windows quick-launch popup: it shows a folder's file icons in a floating window above the taskbar, centered on the mouse; one click opens a file. It is a single-file C# WinForms app (.NET 10) with extension filtering, JSON theming, an in-memory + on-disk icon cache, and DPI-aware rendering. The site is bilingual (Italian default, English via the header toggle).
+
+## Pages
+- [Home](https://marcoand75.github.io/QuickLaunch/): what the app is, command-line usage, the 15-parameter JSON configuration reference, the icon cache design, technologies, and the license.
+
+## Repository
+- [Source code](https://github.com/marcoand75/QuickLaunch): the application lives in `quicklaunch/Program.cs` (single-file WinForms app); the sample theme is `quicklaunch/tema1.json`.
+- [License](https://github.com/marcoand75/QuickLaunch/blob/main/LICENSE.md): PolyForm Noncommercial 1.0.0 (free, non-commercial use).
+- [Issues and support](https://github.com/marcoand75/QuickLaunch/issues): bug reports and questions.
+
+## Facts
+- Platform: Windows 10/11, .NET 10, Windows Forms with custom GDI+ drawing.
+- CLI: `QuickLaunch.exe -folder <path> [-config <json>] [-ext <extension>]`.
+- Icon cache: `%LocalAppData%\QuickLaunch\IconCache\` (PNG), keyed by the SHA-256 hash of the folder content, so it invalidates itself when the folder changes.
+- Known note: `SystemIcons.Application` is a shared OS resource and is never disposed; dynamic `Bitmap`/`Icon` instances are disposed on window close.
