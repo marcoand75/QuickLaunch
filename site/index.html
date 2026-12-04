@@ -97,31 +97,23 @@
       </div>
     </div>
     <div class="hero-face-wrap reveal" style="transition-delay:.15s">
-      <div class="hero-face-frame">
-        <svg viewBox="0 0 340 240" role="img" aria-label="Anteprima del popup QuickLaunch: finestra con file icon e frecce di scorrimento" width="340" height="240" style="display:block;width:100%;height:auto;border-radius:16px;background:transparent">
-          <rect x="40" y="24" width="260" height="192" rx="25" fill="#303030" stroke="#FFFFFF" stroke-width="2"/>
-          <rect x="40" y="24" width="260" height="48" rx="25" fill="#3a3a3a"/>
-          <g>
-            <rect x="64" y="92" width="212" height="40" rx="8" fill="#3d3d3d"/>
-            <rect x="74" y="100" width="24" height="24" rx="5" fill="#37d4a0"/>
-            <text x="108" y="117" font-family="Segoe UI, sans-serif" font-size="14" fill="#FFFFFF">Foto vacanze</text>
-          </g>
-          <g>
-            <rect x="64" y="140" width="212" height="40" rx="8" fill="#3d3d3d"/>
-            <rect x="74" y="148" width="24" height="24" rx="5" fill="#ffa940"/>
-            <text x="108" y="165" font-family="Segoe UI, sans-serif" font-size="14" fill="#FFFFFF">Presentazione</text>
-          </g>
-          <g>
-            <rect x="64" y="188" width="212" height="40" rx="8" fill="#3d3d3d"/>
-            <rect x="74" y="196" width="24" height="24" rx="5" fill="#37d4a0"/>
-            <text x="108" y="213" font-family="Segoe UI, sans-serif" font-size="14" fill="#FFFFFF">Note progetto</text>
-          </g>
-          <rect x="288" y="60" width="4" height="150" rx="2" fill="#4a4a4a"/>
-          <rect x="288" y="70" width="4" height="52" rx="2" fill="#6a6a6a"/>
-        </svg>
+      <div class="launcher-anim" id="launcherAnim" role="img" data-i18n-attr="aria-label:home.anim.aria" aria-label="Anteprima animata del popup QuickLaunch: la finestra si apre, elenca i file e ne apre uno con un clic">
+        <div class="launcher-window">
+          <ul class="launcher-list">
+            <li class="launcher-row" style="--i:0"><span class="launcher-icon" style="background:#1a73e8">F</span><span class="t">Find Hub</span></li>
+            <li class="launcher-row" style="--i:1"><span class="launcher-icon" style="background:#4285f4">G</span><span class="t">Gemini</span></li>
+            <li class="launcher-row" style="--i:2"><span class="launcher-icon" style="background:#ea4335">M</span><span class="t">Gmail</span></li>
+            <li class="launcher-row" style="--i:3"><span class="launcher-icon" style="background:#1a73e8">31</span><span class="t">Google Calendar</span></li>
+            <li class="launcher-row" style="--i:4"><span class="launcher-icon" style="background:#34a853">C</span><span class="t">Google Chat</span></li>
+            <li class="launcher-row" style="--i:5"><span class="launcher-icon" style="background:#fbbc04">P</span><span class="t">Google Photos</span></li>
+            <li class="launcher-row" style="--i:6"><span class="launcher-icon" style="background:#f9ab00">K</span><span class="t">Google Keep</span></li>
+          </ul>
+          <div class="launcher-scroll" aria-hidden="true"><span></span></div>
+        </div>
+        <span class="launcher-cursor" aria-hidden="true"></span>
+        <p class="launcher-caption"><span class="it">Anteprima animata del launcher: il popup si apre, scorre l'elenco e apre un file con un clic.</span><span class="en">Animated launcher preview: the popup opens, scrolls the list and opens a file with one click.</span></p>
       </div>
-    </div>
-  </section>
+    </div>  </section>
 
   <!-- ===== STATS ===== -->
   <section id="stats" class="wrap">
@@ -132,8 +124,8 @@
       <p class="section-lead"><span class="it">Statistiche del repository, rigenerate con un comando. I contatori partono quando l'area entra nel viewport.</span><span class="en">Repository statistics, regenerated with one command. Counters start when the section enters the viewport.</span></p>
     </div>
     <div class="stats-row reveal" style="transition-delay:.1s">
-      <div class="stat"><b data-stat="commits" data-count="16">16</b><span><span class="it">commit</span><span class="en">commits</span></span></div>
-      <div class="stat"><b data-stat="files" data-count="25">25</b><span><span class="it">file tracciati</span><span class="en">tracked files</span></span></div>
+      <div class="stat"><b data-stat="commits" data-count="21">21</b><span><span class="it">commit</span><span class="en">commits</span></span></div>
+      <div class="stat"><b data-stat="files" data-count="28">28</b><span><span class="it">file tracciati</span><span class="en">tracked files</span></span></div>
       <div class="stat"><b data-stat="loc" data-count="840">840</b><span><span class="it">righe di codice C#</span><span class="en">lines of C# code</span></span></div>
       <div class="stat"><b>15</b><span><span class="it">parametri di configurazione</span><span class="en">configuration parameters</span></span></div>
     </div>

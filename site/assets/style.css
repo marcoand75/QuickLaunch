@@ -439,3 +439,34 @@ body.lightbox-open { overflow: hidden; }
   .brand .dot { animation: none; }
   .lightbox-backdrop, .lightbox-panel { animation: none; }
 }
+
+/* ---- Launcher animation (hero) ------------------------------------------- */
+.launcher-anim { position: relative; width: 100%; max-width: 400px; margin-inline: auto; }
+.launcher-window {
+  position: relative; overflow: hidden; min-height: 352px;
+  background: #2c2c2c; border: 1px solid #4a4a4a; border-radius: 26px;
+  padding: 12px 12px 12px 10px;
+  box-shadow: 0 26px 60px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.04);
+  transition: transform .28s ease, opacity .28s ease, box-shadow .28s ease;
+}
+html.js .launcher-anim.is-live .launcher-window { opacity: 0; transform: translateY(10px) scale(.97); }
+html.js .launcher-anim.is-live.is-open .launcher-window { opacity: 1; transform: none; }
+.launcher-list { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+.launcher-row { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 9px; color: #fff; font-size: 14px; font-weight: 500; line-height: 1.2; }
+html.js .launcher-anim.is-live .launcher-row { opacity: 0; transform: translateX(-12px); }
+html.js .launcher-anim.is-live .launcher-row.is-in { opacity: 1; transform: none; transition: opacity .3s ease calc(var(--i, 0) * 45ms), transform .3s ease calc(var(--i, 0) * 45ms); }
+html.js .launcher-anim.is-live .launcher-row.is-out { opacity: 0; transform: translateX(10px); transition: opacity .2s ease, transform .2s ease; }
+.launcher-row .t { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.launcher-row.is-hot { background: rgba(255,255,255,.13); }
+.launcher-icon { flex: 0 0 28px; width: 28px; height: 28px; border-radius: 6px; display: grid; place-items: center; font: 700 12.5px/1 var(--font); color: #fff; letter-spacing: -.02em; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+.launcher-scroll { position: absolute; top: 14px; bottom: 14px; right: 4px; width: 4px; border-radius: 4px; background: rgba(255,255,255,.06); }
+.launcher-scroll span { display: block; width: 100%; height: 40%; border-radius: 4px; background: rgba(255,255,255,.28); transition: transform .4s ease; }
+.launcher-cursor { position: absolute; z-index: 3; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px rgba(0,0,0,.4), 0 0 18px rgba(255,255,255,.4); transform: translate(-50%,-50%); opacity: 0; pointer-events: none; transition: left .5s cubic-bezier(.4,0,.2,1), top .5s cubic-bezier(.4,0,.2,1), opacity .25s ease; }
+.launcher-cursor.is-click { box-shadow: 0 0 0 2px rgba(0,0,0,.4), 0 0 0 9px rgba(255,255,255,.22); }
+.launcher-caption { margin: 12px 0 0; text-align: center; color: var(--text-dim); font-size: 12.5px; }
+@media (max-width: 900px) { .launcher-anim { max-width: 340px; } .launcher-window { min-height: 330px; } }
+@media (prefers-reduced-motion: reduce) {
+  html.js .launcher-anim.is-live .launcher-window,
+  html.js .launcher-anim.is-live .launcher-row { opacity: 1; transform: none; transition: none; }
+  .launcher-cursor { display: none; }
+}

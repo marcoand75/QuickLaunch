@@ -5,6 +5,7 @@
 // scroll, and enlarges the screenshots in a lightbox.
 
 import { DICT } from './i18n.js';
+import { initLauncher } from './launcher.js';
 
 document.documentElement.classList.add('js');
 
@@ -474,6 +475,7 @@ function initLightbox() {
 
 function init() {
   initNav();
+  initLauncher(document.getElementById('launcherAnim'));
   initCounters();
   initReveals();
   initLightbox();
